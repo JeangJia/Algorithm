@@ -1,0 +1,22 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build",  // 任务名称
+            "type": "shell",   // 使用 shell 执行命令
+            "command": "g++",  // 使用 g++ 编译器
+            "args": [
+                "-std=c++17",         // 指定 C++17 标准
+                "-g",                 // 生成调试信息
+                "${file}",            // 当前打开的文件
+                "-o", "${fileDirname}/${fileBasenameNoExtension}"  // 输出路径和文件名
+            ],
+            "group": {
+                "kind": "build",    // 该任务属于构建任务
+                "isDefault": true   // 设置为默认任务
+            },
+            "problemMatcher": ["$gcc"],  // 使用 gcc 的问题匹配器来捕获编译错误
+            "detail": "Generated task for building C++ files."  // 任务描述
+        }
+    ]
+}

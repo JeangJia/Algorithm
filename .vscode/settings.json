@@ -1,0 +1,80 @@
+// {
+//   // --- 原有:微软 C/C++ 插件的静态检查设置 ---
+//   "C_Cpp.intelliSenseEngine": "Disabled",
+//   "C_Cpp.diagnosticsEnabled": false,
+//   "C_Cpp.errorSquiggles": "Disabled",
+//   "C_Cpp.suggestSnippets": false,
+
+//   // --- 原有:clangd 插件的参数设置 ---
+//   "clangd.arguments": [
+//     "-Wno-unused-variable",
+//     "-Wno-unused-parameter",
+//     "-Wno-sign-compare",
+//     // 新增:禁用clangd的代码折叠逻辑
+//     "-fold-style=none"
+//   ],
+
+//   // --- 新增/强化:彻底禁用所有折叠(核心) ---
+//   // 1. 全局关闭"打开文件自动折叠"
+//   "editor.foldOnOpen": false,
+//   // 2. 全局关闭所有自动折叠行为
+//   "editor.autoFold": {
+//     "comments": false,
+//     "imports": false,
+//     "regions": false,
+//     "offside": false
+//   },
+//   // 3. 禁用C++插件的所有折叠规则(包括include块)
+//   "C_Cpp.foldingRules.enabled": false,
+//   // 4. 禁用clangd的折叠提供(关键:clangd会独立控制折叠)
+//   "clangd.foldingRange": false,
+//   // 5. 全局禁用代码折叠功能(兜底)
+//   "editor.folding": false,
+//   // 6. 强制显示折叠标记(方便验证)
+//   "editor.foldIndicators": "always"
+
+  
+// }
+
+{
+  // --- 原有:微软 C/C++ 插件的静态检查设置 ---
+  "C_Cpp.intelliSenseEngine": "Disabled",
+  "C_Cpp.diagnosticsEnabled": false,
+  "C_Cpp.errorSquiggles": "Disabled",
+  "C_Cpp.suggestSnippets": false,
+
+  // --- 原有:clangd 插件的参数设置 ---
+  "clangd.arguments": [
+    "-Wno-unused-variable",
+    "-Wno-unused-parameter",
+    "-Wno-sign-compare",
+    "-fold-style=none"
+  ],
+
+  // --- 原有:彻底禁用所有折叠(核心) ---
+  "editor.foldOnOpen": false,
+  "editor.autoFold": {
+    "comments": false,
+    "imports": false,
+    "regions": false,
+    "offside": false
+  },
+  "C_Cpp.foldingRules.enabled": false,
+  "clangd.foldingRange": false,
+  "editor.folding": false,
+  "editor.foldIndicators": "always",
+
+  // --- 原有:格式化基础配置(保留) + 极简自定义(仅改关键项) ---
+  "editor.defaultFormatter": "ms-vscode.cpptools",
+  "C_Cpp.clang_format_style": "Google",
+//   极简自定义:只改3个最常用规则,其余保留默认
+  "C_Cpp.clang_format_style_options": {
+    "IndentWidth": 4,             // 仅改:缩进4空格(替代Google默认2空格)
+    "BreakBeforeBraces": "Allman",// 仅改:左大括号单独一行(替代Google行尾)
+    "UseTab": false               // 仅改:禁用Tab,只用空格
+    // 其余规则全部保留Google默认,不额外修改
+  },
+  "editor.formatOnType": false,
+  "editor.formatOnPaste": false,
+  "editor.formatOnSave": false    // 保留你要的"取消保存自动格式化"
+}
