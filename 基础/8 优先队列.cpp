@@ -16,7 +16,7 @@ int main()
     que.push(-9);
 
     cout<<que.size()<<endl;
-    while(!que.empty()) 
+    while(!que.empty())
         cout<<que.top()<<" ",que.pop();
     cout<<endl;
 

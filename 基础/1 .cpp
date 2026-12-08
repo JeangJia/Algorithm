@@ -17,6 +17,5 @@ int main()
         sum += cnt;
     }
     cout<<sum<<" "<<((sum%2==0)?"0":"1");
-    
     return 0;
 }

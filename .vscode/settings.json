@@ -1,80 +1,56 @@
-// {
-//   // --- 原有:微软 C/C++ 插件的静态检查设置 ---
-//   "C_Cpp.intelliSenseEngine": "Disabled",
-//   "C_Cpp.diagnosticsEnabled": false,
-//   "C_Cpp.errorSquiggles": "Disabled",
-//   "C_Cpp.suggestSnippets": false,
-
-//   // --- 原有:clangd 插件的参数设置 ---
-//   "clangd.arguments": [
-//     "-Wno-unused-variable",
-//     "-Wno-unused-parameter",
-//     "-Wno-sign-compare",
-//     // 新增:禁用clangd的代码折叠逻辑
-//     "-fold-style=none"
-//   ],
-
-//   // --- 新增/强化:彻底禁用所有折叠(核心) ---
-//   // 1. 全局关闭"打开文件自动折叠"
-//   "editor.foldOnOpen": false,
-//   // 2. 全局关闭所有自动折叠行为
-//   "editor.autoFold": {
-//     "comments": false,
-//     "imports": false,
-//     "regions": false,
-//     "offside": false
-//   },
-//   // 3. 禁用C++插件的所有折叠规则(包括include块)
-//   "C_Cpp.foldingRules.enabled": false,
-//   // 4. 禁用clangd的折叠提供(关键:clangd会独立控制折叠)
-//   "clangd.foldingRange": false,
-//   // 5. 全局禁用代码折叠功能(兜底)
-//   "editor.folding": false,
-//   // 6. 强制显示折叠标记(方便验证)
-//   "editor.foldIndicators": "always"
-
-  
-// }
-
 {
-  // --- 原有:微软 C/C++ 插件的静态检查设置 ---
-  "C_Cpp.intelliSenseEngine": "Disabled",
-  "C_Cpp.diagnosticsEnabled": false,
-  "C_Cpp.errorSquiggles": "Disabled",
-  "C_Cpp.suggestSnippets": false,
+  // ================= 算法练习 : 编译 / 运行 (Code Runner) =================
+  "code-runner.runInTerminal": true,        // 在终端运行，支持 cin / scanf 交互
+  "code-runner.saveFileBeforeRun": true,    // 运行前自动保存
+  "code-runner.preserveFocus": false,       // 运行完焦点回到终端
+  "code-runner.clearPreviousOutput": false,
+  "code-runner.ignoreSelection": true,      // 始终编译整个文件，忽略选中内容
+  "terminal.integrated.defaultProfile.windows": "PowerShell",  // 保证下面的命令按 PowerShell 语法执行
+  "code-runner.executorMap": {
+    // 产物固定输出到源文件同级的 output/ 文件夹（不存在时自动创建）
+    "cpp": "cls; cd $dir; if (-not (Test-Path output)) { New-Item -ItemType Directory output | Out-Null }; g++ \"$fileName\" -std=c++17 -O2 -Wall -fexec-charset=GBK -o \"output/$fileNameWithoutExt.exe\"; if ($LASTEXITCODE -eq 0) { & \"./output/$fileNameWithoutExt.exe\" }"
+  },
 
-  // --- 原有:clangd 插件的参数设置 ---
+  // ========= IntelliSense : clangd 负责提示，cpptools 只保留格式化 =========
+  "C_Cpp.intelliSenseEngine": "Tag Parser", // 不能设 Disabled：那会把 cpptools 语言服务器一起关掉，格式化随之失效
+  "C_Cpp.autocomplete": "disabled",         // 关掉 cpptools 补全，交给 clangd
+  "C_Cpp.errorSquiggles": "disabled",       // 关掉 cpptools 报错标记
+  "C_Cpp.hover": "disabled",                // 关掉 cpptools 悬浮提示
+  "C_Cpp.suggestSnippets": false,
+  "C_Cpp.formatting": "clangFormat",        // 保留 clang-format 格式化
   "clangd.arguments": [
-    "-Wno-unused-variable",
-    "-Wno-unused-parameter",
-    "-Wno-sign-compare",
-    "-fold-style=none"
+    "--background-index",
+    "--clang-tidy=false",
+    "--query-driver=C:/VScode/MinGW/bin/*"
   ],
 
-  // --- 原有:彻底禁用所有折叠(核心) ---
-  "editor.foldOnOpen": false,
-  "editor.autoFold": {
-    "comments": false,
-    "imports": false,
-    "regions": false,
-    "offside": false
-  },
-  "C_Cpp.foldingRules.enabled": false,
-  "clangd.foldingRange": false,
-  "editor.folding": false,
-  "editor.foldIndicators": "always",
+  // ================= 编辑器 : 关闭代码折叠 =================
+  "editor.showFoldingControls": "never",
 
-  // --- 原有:格式化基础配置(保留) + 极简自定义(仅改关键项) ---
+  // ================= 格式化 : clang-format 官方默认 LLVM 风格 =================
   "editor.defaultFormatter": "ms-vscode.cpptools",
-  "C_Cpp.clang_format_style": "Google",
-//   极简自定义:只改3个最常用规则,其余保留默认
-  "C_Cpp.clang_format_style_options": {
-    "IndentWidth": 4,             // 仅改:缩进4空格(替代Google默认2空格)
-    "BreakBeforeBraces": "Allman",// 仅改:左大括号单独一行(替代Google行尾)
-    "UseTab": false               // 仅改:禁用Tab,只用空格
-    // 其余规则全部保留Google默认,不额外修改
-  },
+  "C_Cpp.clang_format_style": "LLVM",
   "editor.formatOnType": false,
   "editor.formatOnPaste": false,
-  "editor.formatOnSave": false    // 保留你要的"取消保存自动格式化"
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+
+  // ================= 资源管理器筛选 : 隐藏编译产物 =================
+  "files.exclude": {
+    "**/*.exe": true,
+    "**/*.o": true,
+    "**/*.obj": true,
+    "**/output": true
+  },
+  "search.exclude": {
+    "**/*.exe": true,
+    "**/output": true
+  },
+
+  // ================= 杂项 =================
+  "files.defaultLanguage": "cpp",
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": true,
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
 }
