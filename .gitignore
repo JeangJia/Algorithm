@@ -16,6 +16,7 @@ output/
 .vs/
 
 # ================= 系统与临时文件 =================
+temp.cpp
 Thumbs.db
 Desktop.ini
 *.log
